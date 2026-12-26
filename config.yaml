@@ -1,0 +1,79 @@
+# Интервал опроса источников (в минутах) при работе в фоновом режиме
+poll_interval_minutes: 30
+
+# Минимальный балл релевантности от Gemini (от 1 до 10), при котором генерируется резюме
+min_relevance_score: 7
+
+# Модель Gemini
+gemini_model: "gemini-3.5-flash-lite"
+
+# Настройки источников вакансий
+sources:
+  hh:
+    enabled: true
+    # 1 = Москва, 2 = Санкт-Петербург, 113 = вся Россия
+    area: 1
+    # Поисковые запросы (можно добавлять свои)
+    queries:
+      - "Machine Learning стажер"
+      - "Data Science стажер"
+      - "Junior ML"
+      - "Quant"
+      - "Количественный аналитик"
+      - "Финансовый аналитик стажер"
+    # Фильтр опыта: noExperience, between1And3 (пустой список = любой опыт)
+    experience:
+      - "noExperience"
+      - "between1And3"
+    # Сколько свежих вакансий брать по каждому запросу за один проход
+    per_page: 10
+
+  habr:
+    enabled: true
+    # Поисковые запросы для RSS Хабр Карьеры
+    queries:
+      - "machine learning"
+      - "data science"
+      - "quant"
+      - "аналитик данных"
+      - "финансовый аналитик"
+
+  telegram:
+    enabled: true
+    channels:
+      - "datasciencejobs"
+      - "opendatascience"
+      - "FinCareer"
+      - "icefalumnijobs"
+      - "nfanews"
+      - "de_rabota"
+      - "progjob"
+
+    # Ключевые слова для первичной фильтрации постов в Telegram (чтобы не тратить токены на рекламу)
+    keywords:
+      - "вакансия"
+      - "стажировка"
+      - "intern"
+      - "junior"
+      - "ml"
+      - "data"
+      - "quant"
+      - "квант"
+      - "аналитик"
+      - "python"
+      - "c++"
+
+  greenhouse:
+    enabled: false
+    # Слаг компании на Greenhouse (boards-api.greenhouse.io/v1/boards/{slug}/jobs)
+    # Включите enabled: true, если нужны зарубежные quant/tech компании
+    companies:
+      - "imc"
+      - "optiver"
+      - "citadelsecurities"
+    keywords:
+      - "intern"
+      - "graduate"
+      - "junior"
+      - "quant"
+      - "machine learning"

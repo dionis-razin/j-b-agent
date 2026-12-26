@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    @page {
+      size: A4;
+      margin: {{ '9mm 11mm' if compact else '12mm 14mm' }};
+    }
+    body {
+      font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+      color: #1f2937;
+      font-size: {{ '8.8pt' if compact else '9.6pt' }};
+      line-height: {{ '1.3' if compact else '1.4' }};
+      margin: 0;
+      padding: 0;
+    }
+    .header {
+      border-bottom: 1.5px solid #1e3a8a;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .name {
+      font-size: {{ '16pt' if compact else '18pt' }};
+      font-weight: 700;
+      color: #111827;
+      margin: 0;
+    }
+    .target-title {
+      font-size: {{ '10pt' if compact else '11pt' }};
+      color: #1e3a8a;
+      font-weight: 600;
+      margin: 2px 0 5px 0;
+    }
+    .contacts {
+      font-size: 8.5pt;
+      color: #4b5563;
+    }
+    .contacts span {
+      margin-right: 10px;
+    }
+    h2 {
+      font-size: {{ '9.5pt' if compact else '10.5pt' }};
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #1e3a8a;
+      border-bottom: 1px solid #d1d5db;
+      padding-bottom: 2px;
+      margin: {{ '8px 0 5px 0' if compact else '11px 0 6px 0' }};
+    }
+    .summary {
+      margin: 0 0 6px 0;
+    }
+    .skills-list {
+      margin: 0;
+      padding: 0;
+    }
+    .skill-tag {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+      border-radius: 3px;
+      padding: 1px 6px;
+      margin: 0 4px 4px 0;
+      font-size: 8.5pt;
+    }
+    .item {
+      margin-bottom: {{ '6px' if compact else '8px' }};
+    }
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      color: #111827;
+    }
+    .item-sub {
+      font-size: 8.5pt;
+      color: #4b5563;
+      margin-bottom: 2px;
+    }
+    ul {
+      margin: 2px 0 0 0;
+      padding-left: 16px;
+    }
+    li {
+      margin-bottom: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="name">{{ personal.full_name }}</div>
+    <div class="target-title">{{ tailored.target_title }}</div>
+    <div class="contacts">
+      {% if personal.location %}<span>{{ personal.location }}</span>{% endif %}
+      {% if personal.email %}<span>{{ personal.email }}</span>{% endif %}
+      {% if personal.telegram %}<span>TG: {{ personal.telegram }}</span>{% endif %}
+      {% if personal.github %}<span>{{ personal.github }}</span>{% endif %}
+    </div>
+  </div>
+
+  <h2>О себе</h2>
+  <p class="summary">{{ tailored.summary }}</p>
+
+  <h2>Ключевые навыки</h2>
+  <div class="skills-list">
+    {% for skill in tailored.skills_highlighted %}
+      <span class="skill-tag">{{ skill }}</span>
+    {% endfor %}
+  </div>
+
+  {% if tailored.experience %}
+  <h2>Опыт работы</h2>
+  {% for exp in tailored.experience %}
+  <div class="item">
+    <div class="item-header">
+      <span>{{ exp.role }} — {{ exp.company }}</span>
+      <span>{{ exp.period }}</span>
+    </div>
+    <ul>
+      {% for b in exp.bullets %}<li>{{ b }}</li>{% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+  {% endif %}
+
+  <h2>Проекты</h2>
+  {% for proj in tailored.projects %}
+  <div class="item">
+    <div class="item-header">
+      <span>{{ proj.name }}</span>
+      <span>{{ proj.period }}</span>
+    </div>
+    <div class="item-sub">
+      Стек: {{ proj.stack | join(', ') }}
+      {% if proj.link %} | {{ proj.link }}{% endif %}
+    </div>
+    <ul>
+      {% for b in proj.bullets %}<li>{{ b }}</li>{% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+
+  <h2>Образование</h2>
+  {% for edu in education %}
+  <div class="item">
+    <div class="item-header">
+      <span>{{ edu.institution }}</span>
+      <span>{{ edu.period }}</span>
+    </div>
+    <div class="item-sub">{{ edu.degree }}</div>
+    {% if edu.details %}
+    <ul>
+      {% for d in edu.details %}<li>{{ d }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+  {% endfor %}
+
+  {% if tailored.achievements %}
+  <h2>Достижения</h2>
+  <ul>
+    {% for ach in tailored.achievements %}<li>{{ ach }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+</body>
+</html>
